@@ -5,24 +5,22 @@ on:
   pull_request:
 
 jobs:
-  build:
+  build-and-scan:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Helm
-        uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v4
 
-      - name: Lint Helm Chart
+      - name: Helm Lint
         run: helm lint ./chart
 
       - name: Build Docker Image
         run: docker build -t pythonapp:latest ./service
 
-      - name: Run Trivy Scan
-        uses: aquasecurity/trivy-action@0.28.0
+      - name: Scan with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: pythonapp:latest
           format: table
