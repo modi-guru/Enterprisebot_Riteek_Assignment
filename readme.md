@@ -1,6 +1,7 @@
 # DevOps / Platform Engineer Take-Home Assignment
 
 This repository contains my submission for the Enterprise Bot DevOps / Platform Engineer take-home assignment.
+The application is packaged using a multi-stage Docker build and runs as a non-root user.
 
 ## Repository Structure
 
@@ -112,7 +113,6 @@ The following improvements were intentionally left out to keep the implementatio
 - Network Policies
 - PodDisruptionBudget
 - Security Context hardening beyond running as a non-root user
-- CI/CD pipeline
 - Monitoring and logging integration
 
 ### Risk
@@ -137,6 +137,18 @@ For a production deployment I would additionally implement:
 - Secrets management using Kubernetes Secrets or an external secret manager
 
 ---
+
+## Bonus
+
+A GitHub Actions workflow is included that:
+
+- Lints the Helm chart
+- Builds the Docker image
+- Scans the image using Trivy
+- Fails the workflow if HIGH or CRITICAL vulnerabilities are detected
+
+ --- The workflow is configured to fail when Trivy detects HIGH or CRITICAL vulnerabilities, as required by the assignment.
+----At the time of submission, the pinned upstream Python base image contains known Debian OS vulnerabilities. Consequently, Trivy reports vulnerabilities originating from the base image rather than from the application code.
 
 # How I Used AI
 
